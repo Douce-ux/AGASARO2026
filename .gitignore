@@ -1,0 +1,6 @@
+node_modules/
+Exam/node_modules/
+.env
+*.log
+.DS_Store
+BMI-Calculator-Node.zip
