@@ -1,0 +1,43 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bmi-calculator
+  namespace: agasaro2026
+  labels:
+    app: bmi-calculator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bmi-calculator
+  template:
+    metadata:
+      labels:
+        app: bmi-calculator
+    spec:
+      containers:
+        - name: bmi-calculator
+          image: kezadouce/bmi-calculator:1.0
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "500m"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 15
+            periodSeconds: 20
