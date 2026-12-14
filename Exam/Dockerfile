@@ -1,20 +1,22 @@
-# Use the official Node.js slim image as the base
-FROM node
 
-# Create and set the working directory
+# Use Node.js 22 slim image
+FROM node:22-slim
+
+# Set working directory
 WORKDIR /app
 
-# Copy package.json and package-lock.json (if present)
+# Copy dependency files
 COPY package*.json ./
 
-# Install project dependencies
-RUN npm install
+# Install exact dependencies
+RUN npm ci --omit=dev
 
-# Copy the rest of the application code
+# Copy application files
 COPY . .
 
-# Expose the application port
+# Expose application port
 EXPOSE 3000
 
-# Define the container startup command
+# Start BMI Calculator
 CMD ["node", "server.js"]
+
